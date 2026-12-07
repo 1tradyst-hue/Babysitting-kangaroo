@@ -1,0 +1,16 @@
+# Hostinger / Apache: redirecciones de las URLs del sitio anterior y caché
+RewriteEngine On
+RewriteRule ^about-us/?$ / [R=301,L]
+RewriteRule ^services/?$ /#services [R=301,L,NE]
+RewriteRule ^faqs/?$ /#faq [R=301,L,NE]
+RewriteRule ^rates/?$ /#contact [R=301,L,NE]
+RewriteRule ^gift-certificates/?$ / [R=301,L]
+RewriteRule ^testimonials/?$ / [R=301,L]
+RewriteRule ^contact-us/?$ /#contact [R=301,L,NE]
+RewriteRule ^terms-of-service/?$ /terms/ [R=301,L]
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+</IfModule>

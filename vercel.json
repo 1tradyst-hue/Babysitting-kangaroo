@@ -1,0 +1,17 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ],
+  "redirects": [
+    { "source": "/about-us", "destination": "/#top", "permanent": true },
+    { "source": "/services", "destination": "/#services", "permanent": true },
+    { "source": "/faqs", "destination": "/#faq", "permanent": true },
+    { "source": "/rates", "destination": "/#contact", "permanent": true },
+    { "source": "/gift-certificates", "destination": "/#top", "permanent": true },
+    { "source": "/testimonials", "destination": "/#top", "permanent": true },
+    { "source": "/contact-us", "destination": "/#contact", "permanent": true },
+    { "source": "/terms-of-service", "destination": "/terms/", "permanent": true }
+  ]
+}

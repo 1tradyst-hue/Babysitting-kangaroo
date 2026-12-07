@@ -1,0 +1,120 @@
+{
+  "lang": "en",
+  "locale": "en_US",
+  "title": "Kangaroo, The Babysitting Crew · Certified babysitters in the Riviera Maya",
+  "description": "First-aid certified, bilingual, background-checked babysitters for your home, hotel, resort or event anywhere in the Riviera Maya. Book on WhatsApp or in our app.",
+  "nav": { "how": "How it works", "safety": "Safety", "services": "Services", "app": "App", "faq": "FAQ", "book": "Book now" },
+  "skip": "Skip to content",
+  "hero": {
+    "kicker": "Riviera Maya · From Cancún to Tulum",
+    "title": "Go out, relax.|Your kids stay|in good hands.",
+    "lead": "Certified, bilingual, background-checked babysitters who come to your home, hotel or event. You enjoy; we take care of what matters most.",
+    "cta": "Book on WhatsApp",
+    "cta2": "Get the app",
+    "chips": ["First-aid certified", "Background checked", "English & Spanish"],
+    "scroll": "Scroll"
+  },
+  "occasions": ["Romantic dinner", "Wedding", "Spa day", "Big meeting", "Movies", "Night out", "Kids' party", "Shopping", "Tour", "Date night"],
+  "story": {
+    "eyebrow": "How it works",
+    "title": "Three steps to a worry-free night",
+    "steps": [
+      { "n": "01", "title": "Book in minutes", "text": "Message us on WhatsApp or book in the app. Tell us the date, time, place and your kids' ages. 3-hour minimum; you choose how many nights.", "img": "calendar", "alt": "Mother kangaroo pointing at a calendar" },
+      { "n": "02", "title": "We match the right sitter", "text": "We pick a certified, background-checked sitter with references, matched to your kids' ages and needs. You can ask for the same sitter again.", "img": "clipboard", "alt": "Mother kangaroo holding a checklist" },
+      { "n": "03", "title": "She arrives on time, ready to care", "text": "In uniform and on time at your home, hotel or event. Transport is already included. Games, crafts, homework, a healthy snack and off to bed.", "img": "listen", "alt": "Mother kangaroo hugging her joey" }
+    ]
+  },
+  "safety": {
+    "eyebrow": "Safety first",
+    "title": "Calm is built on clear rules",
+    "lead": "Every Kangaroo sitter meets a standard we never compromise on.",
+    "stats": [
+      { "value": "100", "suffix": "%", "label": "certified in infant & child First Aid and CPR" },
+      { "value": "2", "suffix": "", "label": "children max per sitter" },
+      { "value": "1", "suffix": ":1", "label": "dedicated care for kids under 2" },
+      { "value": "15", "suffix": " h", "label": "of daily support, 8 am to 11 pm, every day" }
+    ],
+    "checks": ["Full health and background check", "Professional childcare references", "English & Spanish; some also speak Italian, Portuguese, German or French", "Secure PCI-compliant payments; we never ask for your card on WhatsApp", "Emergency protocol and extra supervision around pools and beaches"]
+  },
+  "services": {
+    "eyebrow": "Services",
+    "title": "More than sitters: friends, companions, role models",
+    "items": [
+      { "icon": "home", "title": "Home & vacation rental", "text": "We care for your kids in your own home or villa: homework, a healthy snack, games, arts and crafts." },
+      { "icon": "hotel", "title": "Hotel & resort", "text": "We stay in your room or use the resort's kids' amenities while you enjoy the spa, dinner or a tour." },
+      { "icon": "party", "title": "Events & weddings", "text": "Weddings, parties and weekends away. We keep the little ones happy so your event flows." },
+      { "icon": "heart", "title": "Specialists", "text": "Newborn care so you can rest, plus specialists for autism, disabilities and learning difficulties." }
+    ]
+  },
+  "where": {
+    "eyebrow": "Where we are",
+    "title": "Kids care, anywhere.",
+    "text": "We cover the whole Riviera Maya. The sitter's round trip is already included in our rates.",
+    "places": ["Cancún", "Puerto Morelos", "Playa del Carmen", "Puerto Aventuras", "Akumal", "Tulum", "Cozumel"]
+  },
+  "app": {
+    "eyebrow": "Our app",
+    "title": "Peace of mind, in your pocket",
+    "lead": "Book, pay securely and stay in touch with your sitter, all in one place.",
+    "features": ["Book in seconds and see the price before you confirm", "Secure, cashless payment", "Chat with your sitter in the app", "Share allergies and instructions just once"],
+    "soon": "Coming soon to", "ios_top": "Download on the", "ios": "App Store",
+    "android_top": "Get it on", "android": "Google Play",
+    "phone_hello": "Hi! Your sitter arrives at 7:00 pm",
+    "phone_card": "Booking confirmed",
+    "phone_meta": "Hotel · 4 hours · 2 kids"
+  },
+  "reviews": {
+    "eyebrow": "Happy families",
+    "title": "Happy kids, happy parents",
+    "items": [
+      { "quote": "Maura is amazing! She was kind and thoughtful during our trip to Playa del Carmen. I would recommend her to any family!", "name": "Manuela Zamora", "place": "New York, USA" },
+      { "quote": "Don't think kids could be in better hands!", "name": "Katie Diez Young", "place": "Madrid, Spain" }
+    ]
+  },
+  "gift": {
+    "eyebrow": "Gift certificates",
+    "title": "Give the gift of a night off",
+    "text": "Valentine's, baby showers, Mother's or Father's Day, birthdays… or just because you care. Give our \"Date Night Package\".",
+    "cta": "Give a gift"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Everything you want to know",
+    "items": [
+      { "q": "What ages do you care for?", "a": "Children of all ages, including babies. We have newborn specialists." },
+      { "q": "How do I pay?", "a": "Cash, credit card or bank transfer. In the app you pay securely through certified processors." },
+      { "q": "Is there a minimum?", "a": "No minimum number of nights: you can book us just once. Minimum service is 3 hours plus travel." },
+      { "q": "Can I book last minute?", "a": "Yes. Our hours are 8 am to 11 pm; for urgent requests we check availability and arrival time. In high season we recommend booking ahead." },
+      { "q": "What languages do sitters speak?", "a": "Spanish and English (at least conversational). Some also speak Italian, Portuguese, German or French." },
+      { "q": "What certifications do they have?", "a": "All are certified in infant and child First Aid and have passed health and background checks." },
+      { "q": "Do I need to pick up or drive the sitter?", "a": "No. Our rates include a travel fee covering her round trip." },
+      { "q": "Will the sitter cook?", "a": "Her priority is your children's well-being; she can prepare a healthy snack or an easy meal." },
+      { "q": "Can my child have a friend over?", "a": "Absolutely! Just remember each sitter cares for a maximum of 2 children, depending on age, and we need the other parents' contact details." },
+      { "q": "Can I ask for the same sitter?", "a": "Yes, we always try to accommodate you, though we can't guarantee her availability." },
+      { "q": "What's the cancellation policy?", "a": "Cancellations less than 3 hours in advance carry a fee, depending on location. Some hotels require 12 hours' notice." },
+      { "q": "Should I tip?", "a": "It's optional. In Mexico, tipping is a way of showing appreciation." }
+    ]
+  },
+  "about": {
+    "eyebrow": "Who we are",
+    "title": "We help you reclaim your social life",
+    "text": "Kangaroo began with friends who needed reliable, experienced babysitters. As the Riviera Maya grew, more families needed us too. Today we are an enthusiastic, responsible and dedicated team.",
+    "founder": "Maura López, founder",
+    "founder_text": "She started babysitting in Madrid, worked at summer camps in France and Switzerland, earned her BAFA certificate and graduated in Sport, Health and Leisure from Leeds. In Playa del Carmen she found a community that needed trustworthy people who share the joys of childhood."
+  },
+  "cta": {
+    "title": "Ready for your night off?",
+    "text": "Tell us what you need and we'll reply today.",
+    "whatsapp": "Message on WhatsApp",
+    "call": "Call",
+    "email": "Email us"
+  },
+  "footer": {
+    "tag": "Happy Kids, Happy Parents!",
+    "hours": "Support: Monday to Sunday, 8 am – 11 pm",
+    "terms": "Terms & privacy",
+    "rights": "All rights reserved."
+  },
+  "mobilebar": { "book": "Book", "app": "App" },
+  "wa_text": "😊 Hi! I would like to know more about your babysitting services."
+}
