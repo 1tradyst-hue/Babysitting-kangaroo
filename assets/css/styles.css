@@ -484,3 +484,19 @@ details[open] .pm::after{transform:rotate(0)}
   .step-copy{padding-bottom:36px}
   .step-img{align-self:end;transform-origin:50% 100%}
 }
+
+/* Sin "cinturas voladoras": desvanecer el corte o apoyarlo en un borde */
+.safety-img,.final-mascot{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 96%);mask-image:linear-gradient(180deg,#000 62%,transparent 96%)}
+.safety-row{position:relative}
+.safety-row::before{content:"";position:absolute;width:min(80vw,440px);aspect-ratio:1;left:50%;top:0;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(157,216,244,.28),transparent 65%);pointer-events:none}
+.final-in::before{content:"";position:absolute;left:50%;top:-20px;width:min(70vw,360px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,217,121,.22),transparent 62%);z-index:-1}
+.final-mascot{margin-bottom:-24px}
+.gift-in{padding-bottom:0;overflow:hidden}
+.gift-in>div{padding-bottom:40px}
+.gift-img{margin-bottom:0;align-self:end}
+@media (min-width:900px){
+  .safety-row::before{left:22%;top:50%;transform:translate(-50%,-50%)}
+  .gift-in{padding:40px 60px 0}
+  .gift-in>div{padding-bottom:40px}
+}
+@media (max-width:899px){.gift-img{-webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 98%);mask-image:linear-gradient(180deg,#000 66%,transparent 98%)}.gift-in{padding-top:28px}}
