@@ -39,11 +39,11 @@ function grass(variant = 'day') {
     : [['#123A3A', '#0E2F31'], ['#18494A', '#123D3E'], ['#1F5652', '#18484A']];
   const layers = pal.map(([a, b], L) => {
     const groups = [];
-    for (let g = 0; g < 12; g++) {
+    for (let g = 0; g < 10; g++) {
       let blades = '';
-      for (let k = 0; k < 14; k++) {
-        const x = g * 120 + rnd() * 120, h = (L === 0 ? 70 : L === 1 ? 95 : 120) * (0.55 + rnd() * 0.6), tilt = (rnd() - 0.5) * 34, w = 3 + rnd() * 4;
-        blades += `<path d="M${(x - w).toFixed(1)} 160 Q${(x + tilt * .35).toFixed(1)} ${(160 - h * .6).toFixed(1)} ${(x + tilt).toFixed(1)} ${(160 - h).toFixed(1)} Q${(x + tilt * .3 + w * .3).toFixed(1)} ${(160 - h * .5).toFixed(1)} ${(x + w).toFixed(1)} 160Z" fill="${k % 3 ? a : b}"/>`;
+      for (let k = 0; k < 9; k++) {
+        const x = g * 144 + rnd() * 144, h = (L === 0 ? 70 : L === 1 ? 95 : 120) * (0.55 + rnd() * 0.6), tilt = (rnd() - 0.5) * 34, w = 4 + rnd() * 5;
+        blades += `<path d="M${(x - w).toFixed(0)} 160 Q${(x + tilt * .35).toFixed(0)} ${(160 - h * .6).toFixed(0)} ${(x + tilt).toFixed(0)} ${(160 - h).toFixed(0)} Q${(x + tilt * .3 + w * .3).toFixed(0)} ${(160 - h * .5).toFixed(0)} ${(x + w).toFixed(0)} 160Z" fill="${k % 3 ? a : b}"/>`;
       }
       groups.push(`<g class="sway" style="--sd:${(3 + rnd() * 2.5).toFixed(2)}s;--sl:${(-rnd() * 4).toFixed(2)}s">${blades}</g>`);
     }
@@ -54,7 +54,7 @@ function grass(variant = 'day') {
     const cols = ['#FFD979', '#FFFFFF', '#F7A8B8', '#FFD979', '#FFFFFF', '#F7A8B8', '#FFD979'];
     cols.forEach((c, i) => {
       const x = 90 + i * 205 + rnd() * 60, y = 112 + rnd() * 26;
-      flowers += `<g class="flower" style="--fd:${(i * 0.4).toFixed(1)}s"><path d="M${x} 160 Q${x - 4} ${y + 20} ${x} ${y}" stroke="#5FAF52" stroke-width="2.5" fill="none"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${(x + Math.cos(a * Math.PI / 180) * 6).toFixed(1)}" cy="${(y + Math.sin(a * Math.PI / 180) * 6).toFixed(1)}" r="5" fill="${c}"/>`).join('')}<circle cx="${x}" cy="${y}" r="3.6" fill="${c === '#FFD979' ? '#E99A3A' : '#FFD979'}"/></g>`;
+      flowers += `<g class="flower" style="--fd:${(i * 0.4).toFixed(1)}s"><path d="M${x} 160 Q${x - 4} ${y + 20} ${x} ${y}" stroke="#5FAF52" stroke-width="2.5" fill="none"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${(x + Math.cos(a * Math.PI / 180) * 6).toFixed(0)}" cy="${(y + Math.sin(a * Math.PI / 180) * 6).toFixed(0)}" r="5" fill="${c}"/>`).join('')}<circle cx="${x}" cy="${y}" r="3.6" fill="${c === '#FFD979' ? '#E99A3A' : '#FFD979'}"/></g>`;
     });
   }
   return `<svg class="grass grass-${variant}" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${layers}${flowers}</svg>`;

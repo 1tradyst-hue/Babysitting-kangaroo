@@ -1,6 +1,6 @@
 // ⚙️ Configuración central del sitio. Edita aquí y corre `node build.mjs`.
 export const config = {
-  version: '2',
+  version: '3',
   siteUrl: 'https://babysitting.com.mx',
   whatsapp: '529841204678',          // sin "+" ni espacios
   phoneDisplay: '+52 984 120 4678',
