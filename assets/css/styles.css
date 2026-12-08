@@ -291,24 +291,14 @@ details[open] .pm::after{transform:rotate(0)}
   .scroll-cue{display:flex}
   .mbar{display:none}
   .foot{padding-bottom:46px}
-  /* Narrativa sticky: el canguro cambia de pose mientras avanzas */
-  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
-  .story-stage{display:block;position:sticky;top:calc(50vh - 260px);height:520px}
-  .stage-disc{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff,var(--sky-2) 70%);transition:background .8s}
-  .story-stage[data-active="1"] .stage-disc{background:radial-gradient(circle at 50% 40%,#fff,var(--buttercream) 70%)}
-  .story-stage[data-active="2"] .stage-disc{background:radial-gradient(circle at 50% 40%,#fff,#FDE6EA 70%)}
-  .stage-img{position:absolute;inset:0;margin:auto;width:86%;opacity:0;transform:translateY(30px) scale(.94) rotate(-2deg);transition:opacity .7s var(--ease),transform .9s var(--spring)}
-  .stage-img.on{opacity:1;transform:none}
-  .stage-dots{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);display:flex;gap:8px}
-  .stage-dots span{width:8px;height:8px;border-radius:99px;background:rgba(15,42,74,.2);transition:width .5s var(--spring),background .3s}
-  .stage-dots span.on{width:28px;background:var(--navy)}
-  .steps{gap:0}
-  .step{background:none !important;box-shadow:none;padding:0;min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .6s}
-  .step.active{opacity:1}
-  .step h3{font-size:clamp(1.8rem,3vw,2.5rem)}
-  .step p{font-size:1.15rem;max-width:34ch}
-  .step-n{background:var(--sky-50) !important}
-  .step-img{display:none}
+  /* Cómo funciona (desktop): paneles alternados, sin huecos */
+  .story-stage{display:none}
+  .steps{gap:28px;max-width:1080px;margin:0 auto}
+  .step{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:56px;padding:44px 64px;min-height:0}
+  .step:nth-child(even) .step-copy{order:2}
+  .step h3{font-size:clamp(1.8rem,2.8vw,2.4rem)}
+  .step p{font-size:1.12rem;max-width:36ch;margin:0}
+  .step-img{display:block;width:100%;max-width:360px;margin:0 auto;transform:none}
   .stats{grid-template-columns:repeat(4,1fr);gap:16px}
   .safety-row{grid-template-columns:.8fr 1.2fr;gap:60px}
   .cards{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;max-width:1180px;margin:0 auto}
@@ -489,3 +479,8 @@ details[open] .pm::after{transform:rotate(0)}
 .hero-art{z-index:2}
 .hero .grass{z-index:5}
 .hero::after{z-index:5}
+@media (min-width:900px){
+  .step{padding:36px 64px 0;overflow:hidden}
+  .step-copy{padding-bottom:36px}
+  .step-img{align-self:end;transform-origin:50% 100%}
+}

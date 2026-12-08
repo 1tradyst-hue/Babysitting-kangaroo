@@ -182,8 +182,8 @@ ${l === 'es' ? `<script>/* Visitantes sin idioma español: sugerir inglés una v
     </div>
     <ol class="steps">
       ${t.story.steps.map((s, i) => `<li class="step" data-step="${i}">
-        <span class="step-n">${s.n}</span>
-        <h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
+        <div class="step-copy"><span class="step-n">${s.n}</span>
+        <h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>
         ${img(s.img, [420], s.alt, 'step-img', 420, 'loading="lazy" data-zoom')}
       </li>`).join('')}
     </ol>
