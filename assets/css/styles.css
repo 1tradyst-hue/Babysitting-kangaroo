@@ -321,8 +321,159 @@ details[open] .pm::after{transform:rotate(0)}
   .about-in{grid-template-columns:1fr 1fr;gap:60px;align-items:center}
   .foot-in{grid-template-columns:1.2fr 1fr auto;align-items:center}
 }
+
+/* ───────── Escenografía viva ───────── */
+/* Pasto */
+.grass{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:clamp(90px,16vw,170px);z-index:3;pointer-events:none}
+.grass-sm{height:clamp(60px,10vw,110px);z-index:0}
+.grass .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway var(--sd,4s) ease-in-out var(--sl,0s) infinite alternate}
+@keyframes sway{from{transform:skewX(-4deg)}to{transform:skewX(5deg)}}
+.grass .flower{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.6s ease-in-out var(--fd) infinite alternate}
+.grass-night .gl0{opacity:.9}
+.hero .grass{z-index:3}
+.hero-in{z-index:4}
+.hero{padding-bottom:clamp(110px,16vw,170px)}
+/* La mascota "pisa" el pasto */
+.hero-art{z-index:2}
+
+/* Mariposas */
+.fly{position:absolute;z-index:5;pointer-events:none;will-change:transform}
+.fly svg{display:block;animation:bob 1.2s ease-in-out infinite}
+.fly .wing{transform-box:fill-box;animation:flap .32s ease-in-out infinite alternate}
+.fly .wl{transform-origin:100% 50%}.fly .wr{transform-origin:0 50%}
+@keyframes flap{to{transform:scaleX(.25)}}
+@keyframes bob{50%{transform:translateY(-6px) rotate(6deg)}}
+.bf1{top:58%;left:-50px;animation:flyA 22s linear infinite}
+.bf2{top:30%;left:-50px;animation:flyB 28s linear -9s infinite;transform:scale(.75)}
+.bf3{top:18%;left:-50px;animation:flyA 26s linear -6s infinite}
+@keyframes flyA{0%{transform:translate(0,0)}20%{transform:translate(22vw,-60px)}40%{transform:translate(45vw,30px)}60%{transform:translate(65vw,-40px)}80%{transform:translate(85vw,20px)}100%{transform:translate(110vw,-30px)}}
+@keyframes flyB{0%{transform:translate(0,0) scale(.75)}25%{transform:translate(30vw,50px) scale(.75)}50%{transform:translate(55vw,-30px) scale(.75)}75%{transform:translate(80vw,40px) scale(.75)}100%{transform:translate(110vw,0) scale(.75)}}
+
+/* Globos */
+.balloon{position:absolute;z-index:2;pointer-events:none;bottom:-140px;animation:rise var(--rd,24s) linear var(--rl,0s) infinite;will-change:transform}
+.balloon svg{animation:swing 4s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes rise{0%{transform:translateY(0)}100%{transform:translateY(calc(-100vh - 300px))}}
+@keyframes swing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.bl1{left:6%;--rd:26s;--rl:-4s;transform-origin:center}.bl1 svg{width:44px;height:88px}
+.bl2{right:8%;--rd:32s;--rl:-18s}.bl2 svg{width:36px;height:72px}
+.bl3{left:4%;--rd:28s;--rl:-10s;opacity:.85}
+.bl4{left:8%;--rd:30s;--rl:-6s;opacity:.85}.bl4 svg{width:40px;height:80px}
+.bl5{right:10%;--rd:36s;--rl:-20s;opacity:.8}
+
+/* Pájaros */
+.birds{position:absolute;top:13%;left:-120px;z-index:1;animation:birds 40s linear -8s infinite}
+.bird{position:absolute;left:var(--bx);top:var(--by);animation:wingbeat .5s ease-in-out var(--bd) infinite alternate}
+@keyframes wingbeat{to{transform:scaleY(.4)}}
+@keyframes birds{to{transform:translate(calc(100vw + 240px),-60px)}}
+
+/* Destellos */
+.spark{position:absolute;left:var(--x);top:var(--y);width:14px;height:14px;z-index:3;pointer-events:none;background:conic-gradient(from 45deg,transparent 0 25%,var(--butter) 0 26%,transparent 0 50%,var(--butter) 0 51%,transparent 0 75%,var(--butter) 0 76%,transparent 0);
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);background:var(--butter);animation:twinkle 2.6s ease-in-out var(--sd) infinite}
+@keyframes twinkle{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(90deg);opacity:1}}
+.app .spark{background:#fff}
+
+/* Corazones al tocar la mascota */
+.burst{position:fixed;z-index:70;pointer-events:none;width:22px;height:22px;color:#E46B7F;animation:burst 1.1s var(--ease) forwards}
+.burst svg{width:100%;height:100%}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--rot));opacity:0}}
+.mascot{cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* Zoom ligado al scroll */
+[data-zoom]{transform:scale(var(--z,1)) translateY(var(--zy,0px));transition:transform .15s linear;will-change:transform}
+.hero-art{transform:translateY(var(--hy2,0px)) scale(var(--hs,1));transform-origin:50% 100%}
+.hero-copy{transform:translateY(var(--hc,0px));opacity:var(--ho,1)}
+.sec-head h2{transition:letter-spacing 1.2s var(--ease)}
+.sec-head.reveal:not(.in) h2{letter-spacing:.04em}
+.card.reveal{transform:translateY(30px) scale(.92)}
+.card.reveal.in{transform:none}
+.card.reveal.in:hover{transform:translateY(-6px) scale(1.02)}
+.stat.reveal{transform:scale(.85)}
+.stat.reveal.in{transform:none}
+.quote.reveal{transform:translateY(30px) rotate(-2deg) scale(.94)}
+.quote.reveal.in{transform:none}
+
+/* App "próximamente" */
+.app{overflow:hidden}
+.soon-pill{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:var(--butter);padding:7px 14px;border-radius:999px;letter-spacing:.1em}
+.soon-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--butter);animation:ping 1.6s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,217,121,.8)}100%{box-shadow:0 0 0 10px rgba(255,217,121,0)}}
+.notify{display:flex;gap:16px;align-items:center;margin-top:22px;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);border-radius:var(--r);padding:16px;box-shadow:var(--shadow-sm)}
+.notify b{display:block;color:var(--navy);font-size:1.02rem}
+.notify p{margin:4px 0 10px;font-size:.88rem;color:var(--ink);line-height:1.45}
+.qr{position:relative;flex:none;background:#fff;border-radius:16px;padding:8px;box-shadow:inset 0 0 0 1.5px rgba(15,42,74,.12)}
+.qr svg{display:block;filter:blur(2.5px);opacity:.55}
+.qr span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.ribbon{position:absolute;z-index:4;top:26px;right:-8px;background:var(--butter);color:var(--navy);font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:12px;box-shadow:var(--shadow-sm);transform:rotate(8deg);animation:float 4s ease-in-out infinite}
+.phone-wrap{position:relative}
+.screen{padding:0}
+.scr{position:absolute;inset:0;padding:58px 16px 0;opacity:0;transform:scale(1.06);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.scr.on{opacity:1;transform:none}
+.scr-h{font-family:var(--f-d);font-size:1.15rem;color:var(--navy);margin:0 0 12px;line-height:1.2}
+.scr-days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.scr-days span{display:grid;place-items:center;padding:8px 0;border-radius:14px;background:#fff;box-shadow:var(--shadow-sm);color:var(--navy)}
+.scr-days small{font-size:.62rem;opacity:.7}.scr-days b{font-size:1rem}
+.scr-days .on{background:var(--navy);color:#fff}
+.scr-row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;padding:11px 12px;margin-bottom:8px;font-size:.8rem;color:var(--muted);box-shadow:var(--shadow-sm)}
+.scr-row b{color:var(--navy)}
+.scr-btn{margin-top:14px;background:var(--wa);color:#fff;text-align:center;font-weight:700;border-radius:14px;padding:13px;font-size:.9rem;animation:pulse-btn 2.2s ease-in-out infinite}
+@keyframes pulse-btn{50%{transform:scale(1.04)}}
+.scr-profile{display:grid;justify-items:center;gap:2px;background:#fff;border-radius:20px;padding:16px;box-shadow:var(--shadow-sm);margin-bottom:12px}
+.scr-profile img{width:84px;height:84px;object-fit:cover;object-position:50% 10%;border-radius:50%;background:var(--sky-2)}
+.scr-profile b{color:var(--navy);margin-top:6px}.scr-profile small{color:#E9A93A;font-weight:700}
+.scr-tags{display:grid;gap:7px}
+.scr-tags span{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:9px 11px;font-size:.78rem;font-weight:600;color:var(--navy);box-shadow:var(--shadow-sm)}
+.scr-tags .i{color:var(--wa);stroke-width:2.6;width:16px;height:16px}
+.scr-dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:3}
+.scr-dots i{width:6px;height:6px;border-radius:9px;background:rgba(15,42,74,.25);transition:width .4s var(--spring),background .3s}
+.scr-dots i.on{width:20px;background:var(--navy)}
+.scr .scr-msg,.scr .scr-card{animation:none}
+.scr.on .scr-msg{animation:pop .6s var(--spring) .2s both}
+.scr.on .scr-card{animation:pop .6s var(--spring) .45s both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+.store.is-soon{opacity:.92}
+
+/* Final nocturno */
+.final{background:linear-gradient(180deg,#0F2A4A 0%,#132F55 55%,#163A5F 100%);padding-bottom:clamp(150px,22vw,230px)}
+.final::before{display:none}
+.stars-bg{position:absolute;inset:0;pointer-events:none}
+.stars-bg span{position:absolute;width:var(--sz);height:var(--sz);border-radius:50%;background:#fff;animation:tw var(--tw) ease-in-out var(--td) infinite}
+@keyframes tw{50%{opacity:.15;transform:scale(.6)}}
+.moon{position:absolute;top:8%;right:8%;width:clamp(60px,10vw,110px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF6D8,#FFE39A 60%,#F6CF6B);box-shadow:0 0 60px 18px rgba(255,217,121,.28);animation:float 7s ease-in-out infinite}
+.moon::after{content:"";position:absolute;width:24%;height:24%;left:52%;top:50%;border-radius:50%;background:rgba(214,164,63,.28);box-shadow:-18px -16px 0 -3px rgba(214,164,63,.2)}
+.shooting{position:absolute;top:12%;left:10%;width:120px;height:2px;background:linear-gradient(90deg,#fff,transparent);border-radius:2px;transform:rotate(-18deg);opacity:0;animation:shoot 9s ease-in 3s infinite}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-18deg)}2%{opacity:1}10%{opacity:0;transform:translate(60vw,-12vw) rotate(-18deg)}100%{opacity:0}}
+.final-in{z-index:4}
+.final .grass{z-index:3}
+.foot{margin-top:-1px}
+
+@media (min-width:900px){
+  .notify{max-width:520px}
+  .ribbon{right:-20px;top:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  .fly,.balloon,.birds,.shooting{display:none}
+  [data-zoom],.hero-art,.hero-copy{transform:none !important;opacity:1 !important}
+}
+
+.off .fly,.off .fly *,.off .balloon,.off .balloon *,.off .birds,.off .bird,.off .sway,.off .flower,.off .spark,.off .stars-bg span,.off .shooting,.off .cloud{animation-play-state:paused}
 @media (hover:hover){.btn:hover{transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
   .reveal,.w>span,.route li{opacity:1 !important;transform:none !important}
 }
+
+/* Ajustes de capas */
+.fly{z-index:3}
+.hero .grass{height:clamp(110px,16vw,170px)}
+.ribbon{top:84px}
+@media (min-width:900px){
+  .hero .grass{z-index:5}
+  .hero-art{margin-bottom:-110px}
+  .hero-art .mascot{max-height:84svh}
+}
+/* Luciérnagas */
+.fireflies{position:absolute;left:0;right:0;bottom:30px;height:180px;z-index:4;pointer-events:none}
+.fireflies i{position:absolute;bottom:0;width:6px;height:6px;border-radius:50%;background:#FFF2A8;box-shadow:0 0 10px 4px rgba(255,226,120,.7);animation:firefly 6s ease-in-out var(--fd) infinite}
+@keyframes firefly{0%{transform:translate(0,0);opacity:0}20%{opacity:1}50%{transform:translate(var(--fx),-110px);opacity:.3}70%{opacity:1}100%{transform:translate(calc(var(--fx) * -.5),-170px);opacity:0}}
+.off .fireflies i{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.fireflies{display:none}}

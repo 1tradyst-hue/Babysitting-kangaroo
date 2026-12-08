@@ -29,6 +29,43 @@ const ICONS = {
 };
 const icon = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 
+
+// ── Escenografía animada (SVG inline, solo transform/opacity → fluido en mobile) ──
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function grass(variant = 'day') {
+  seed = variant === 'day' ? 7 : 11;
+  const pal = variant === 'day'
+    ? [['#7FC46A', '#5FAF52'], ['#9ED67E', '#79C463'], ['#B8E58F', '#97D474']]
+    : [['#123A3A', '#0E2F31'], ['#18494A', '#123D3E'], ['#1F5652', '#18484A']];
+  const layers = pal.map(([a, b], L) => {
+    const groups = [];
+    for (let g = 0; g < 12; g++) {
+      let blades = '';
+      for (let k = 0; k < 14; k++) {
+        const x = g * 120 + rnd() * 120, h = (L === 0 ? 70 : L === 1 ? 95 : 120) * (0.55 + rnd() * 0.6), tilt = (rnd() - 0.5) * 34, w = 3 + rnd() * 4;
+        blades += `<path d="M${(x - w).toFixed(1)} 160 Q${(x + tilt * .35).toFixed(1)} ${(160 - h * .6).toFixed(1)} ${(x + tilt).toFixed(1)} ${(160 - h).toFixed(1)} Q${(x + tilt * .3 + w * .3).toFixed(1)} ${(160 - h * .5).toFixed(1)} ${(x + w).toFixed(1)} 160Z" fill="${k % 3 ? a : b}"/>`;
+      }
+      groups.push(`<g class="sway" style="--sd:${(3 + rnd() * 2.5).toFixed(2)}s;--sl:${(-rnd() * 4).toFixed(2)}s">${blades}</g>`);
+    }
+    return `<g class="gl gl${L}">${groups.join('')}</g>`;
+  }).join('');
+  let flowers = '';
+  if (variant === 'day') {
+    const cols = ['#FFD979', '#FFFFFF', '#F7A8B8', '#FFD979', '#FFFFFF', '#F7A8B8', '#FFD979'];
+    cols.forEach((c, i) => {
+      const x = 90 + i * 205 + rnd() * 60, y = 112 + rnd() * 26;
+      flowers += `<g class="flower" style="--fd:${(i * 0.4).toFixed(1)}s"><path d="M${x} 160 Q${x - 4} ${y + 20} ${x} ${y}" stroke="#5FAF52" stroke-width="2.5" fill="none"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${(x + Math.cos(a * Math.PI / 180) * 6).toFixed(1)}" cy="${(y + Math.sin(a * Math.PI / 180) * 6).toFixed(1)}" r="5" fill="${c}"/>`).join('')}<circle cx="${x}" cy="${y}" r="3.6" fill="${c === '#FFD979' ? '#E99A3A' : '#FFD979'}"/></g>`;
+    });
+  }
+  return `<svg class="grass grass-${variant}" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${layers}${flowers}</svg>`;
+}
+const butterfly = (cls, c1, c2) => `<div class="fly ${cls}" aria-hidden="true"><svg viewBox="0 0 40 32" width="40" height="32"><g class="wing wl"><path d="M20 16C14 2 2 2 3 11c1 6 9 7 17 5z" fill="${c1}"/><path d="M20 17C12 18 6 24 10 29c4 3 9-5 10-12z" fill="${c2}"/></g><g class="wing wr"><path d="M20 16C26 2 38 2 37 11c-1 6-9 7-17 5z" fill="${c1}"/><path d="M20 17c8 1 14 7 10 12-4 3-9-5-10-12z" fill="${c2}"/></g><rect x="19" y="9" width="2" height="15" rx="1" fill="#2C4562"/></svg></div>`;
+const balloon = (cls, c) => `<div class="balloon ${cls}" aria-hidden="true"><svg viewBox="0 0 60 120" width="60" height="120"><path d="M30 70 Q24 90 32 104 T28 120" stroke="#ffffff99" stroke-width="1.5" fill="none"/><ellipse cx="30" cy="34" rx="25" ry="31" fill="${c}"/><ellipse cx="21" cy="22" rx="6" ry="10" fill="#fff" opacity=".35"/><path d="M26 64h8l-4 6z" fill="${c}"/></svg></div>`;
+const birds = () => `<div class="birds" aria-hidden="true">${[0, 1, 2].map(i => `<svg class="bird" style="--bd:${i * 0.25}s;--bx:${i * 26}px;--by:${(i % 2) * 14}px" viewBox="0 0 24 10" width="24" height="10"><path d="M1 6Q6 0 12 6Q18 0 23 6" fill="none" stroke="#2C4562" stroke-width="1.6" stroke-linecap="round"/></svg>`).join('')}</div>`;
+const sparkles = n => Array.from({ length: n }, (_, i) => `<span class="spark" style="--x:${[8, 86, 18, 92, 50, 72][i % 6]}%;--y:${[18, 30, 62, 70, 8, 88][i % 6]}%;--sd:${(i * 0.45).toFixed(2)}s" aria-hidden="true"></span>`).join('');
+const nightStars = n => { seed = 3; return `<div class="stars-bg" aria-hidden="true">${Array.from({ length: n }, () => `<span style="left:${(rnd() * 100).toFixed(1)}%;top:${(rnd() * 70).toFixed(1)}%;--tw:${(2 + rnd() * 3).toFixed(1)}s;--td:${(-rnd() * 4).toFixed(1)}s;--sz:${(1 + rnd() * 2.2).toFixed(1)}px"></span>`).join('')}</div>`; };
+
+function qr() { seed = 21; let c = ''; for (let y = 0; y < 13; y++) for (let x = 0; x < 13; x++) { const f = (x < 4 && y < 4) || (x > 8 && y < 4) || (x < 4 && y > 8); if (!f && rnd() > .5) c += `<rect x="${x}" y="${y}" width="1" height="1"/>`; } const eye = (x, y) => `<rect x="${x}" y="${y}" width="4" height="4" rx=".8" fill="none" stroke="#0F2A4A" stroke-width=".8"/><rect x="${x + 1.2}" y="${y + 1.2}" width="1.6" height="1.6"/>`; return `<svg viewBox="-1 -1 15 15" width="88" height="88" fill="#0F2A4A">${c}${eye(0, 0)}${eye(9, 0)}${eye(0, 9)}<image href="/assets/img/icon-192.webp" x="4.6" y="4.6" width="3.8" height="3.8"/></svg>`; }
 const storeBtn = (t, kind) => {
   const url = kind === 'ios' ? config.appStoreUrl : config.playStoreUrl;
   const live = Boolean(url);
@@ -107,6 +144,9 @@ ${l === 'es' ? `<script>/* Visitantes sin idioma español: sugerir inglés una v
 <section class="hero" id="top">
   <div class="sky" data-parallax="0.25" aria-hidden="true"><picture><source media="(min-width: 900px)" srcset="/assets/img/sky-1920.webp"><img src="/assets/img/sky-1000.webp" alt="" width="1000" height="558"></picture></div>
   <div class="cloud c1" aria-hidden="true"></div><div class="cloud c2" aria-hidden="true"></div><div class="cloud c3" aria-hidden="true"></div>
+  ${birds()}
+  ${butterfly('bf1', '#FFD979', '#F7A8B8')}${butterfly('bf2', '#9DD8F4', '#FFFFFF')}
+  ${balloon('bl1', '#F7A8B8')}${balloon('bl2', '#FFD979')}
   <div class="hero-in">
     <div class="hero-copy">
       <p class="kicker reveal">${icon('pin')} ${esc(t.hero.kicker)}</p>
@@ -123,8 +163,10 @@ ${l === 'es' ? `<script>/* Visitantes sin idioma español: sugerir inglés una v
       ${img('hero_cut', [520, 900], 'Kangaroo', 'mascot', 520, 'fetchpriority="high"').replace('height="520"', 'height="1052"')}
       <div class="bubble b1" aria-hidden="true">${icon('heart')}</div>
       <div class="bubble b2" aria-hidden="true">${icon('check')}</div>
+      ${sparkles(6)}
     </div>
   </div>
+  ${grass('day')}
   <a class="scroll-cue" href="#how" aria-label="${esc(t.hero.scroll)}"><span></span>${esc(t.hero.scroll)}</a>
 </section>
 
@@ -142,7 +184,7 @@ ${l === 'es' ? `<script>/* Visitantes sin idioma español: sugerir inglés una v
       ${t.story.steps.map((s, i) => `<li class="step" data-step="${i}">
         <span class="step-n">${s.n}</span>
         <h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
-        ${img(s.img, [420], s.alt, 'step-img', 420, 'loading="lazy"')}
+        ${img(s.img, [420], s.alt, 'step-img', 420, 'loading="lazy" data-zoom')}
       </li>`).join('')}
     </ol>
   </div>
@@ -153,7 +195,7 @@ ${l === 'es' ? `<script>/* Visitantes sin idioma español: sugerir inglés una v
     <header class="sec-head reveal"><p class="eyebrow">${esc(t.safety.eyebrow)}</p><h2>${esc(t.safety.title)}</h2><p class="lead">${esc(t.safety.lead)}</p></header>
     <div class="stats">${t.safety.stats.map((s, i) => `<div class="stat reveal" style="--d:${i * 0.08}s"><b><span data-count="${s.value}">${s.value}</span>${esc(s.suffix)}</b><p>${esc(s.label)}</p></div>`).join('')}</div>
     <div class="safety-row">
-      ${img('clipboard', [420, 760], t.story.steps[1].alt, 'safety-img reveal', 420, 'loading="lazy"')}
+      ${img('clipboard', [420, 760], t.story.steps[1].alt, 'safety-img', 420, 'loading="lazy" data-zoom')}
       <ul class="checks">${t.safety.checks.map((c, i) => `<li class="reveal" style="--d:${i * 0.07}s">${icon('check')}<span>${esc(c)}</span></li>`).join('')}</ul>
     </div>
   </div>
@@ -167,6 +209,7 @@ ${l === 'es' ? `<script>/* Visitantes sin idioma español: sugerir inglés una v
 </section>
 
 <section class="where">
+  ${butterfly('bf3', '#F7A8B8', '#FFD979')}
   <div class="wrap where-in">
     <div class="reveal">
       <p class="eyebrow">${esc(t.where.eyebrow)}</p><h2>${esc(t.where.title)}</h2><p class="lead">${esc(t.where.text)}</p>
@@ -176,25 +219,50 @@ ${l === 'es' ? `<script>/* Visitantes sin idioma español: sugerir inglés una v
       <ul>${t.where.places.map((p, i) => `<li style="--i:${i}">${icon('pin')}${esc(p)}</li>`).join('')}</ul>
     </div>
   </div>
+  ${grass('day').replace('class="grass grass-day"', 'class="grass grass-day grass-sm"')}
 </section>
 
 <section class="app" id="app">
+  ${balloon('bl3', '#FFFFFF')}${sparkles(4)}
   <div class="wrap app-in">
     <div class="app-copy">
-      <p class="eyebrow reveal">${esc(t.app.eyebrow)}</p>
+      <p class="eyebrow reveal"><span class="soon-pill">${esc(t.app.badge)}</span></p>
       <h2 class="reveal">${esc(t.app.title)}</h2>
       <p class="lead reveal">${esc(t.app.lead)}</p>
       <ul class="feat">${t.app.features.map((f, i) => `<li class="reveal" style="--d:${i * 0.07}s">${icon('check')}${esc(f)}</li>`).join('')}</ul>
       <div class="stores reveal">${storeBtn(t, 'ios')}${storeBtn(t, 'android')}</div>
+      <div class="notify reveal">
+        <div class="qr" aria-hidden="true">${qr()}<span>${esc(t.app.soon_short)}</span></div>
+        <div><b>${esc(t.app.notify_title)}</b><p>${esc(t.app.notify_text)}</p>
+        <a class="btn btn-sm btn-wa" href="https://wa.me/${config.whatsapp}?text=${encodeURIComponent(t.app.notify_wa)}" target="_blank" rel="noopener">${icon('wa')} ${esc(t.app.notify_cta)}</a></div>
+      </div>
     </div>
     <div class="phone-wrap reveal" data-tilt>
+      <div class="ribbon">${esc(t.app.soon_short)}</div>
       <div class="phone">
         <div class="notch"></div>
-        <div class="screen">
-          <div class="scr-top"><img src="/assets/img/icon-192.webp" alt="" width="36" height="36"><b>Kangaroo</b></div>
-          <div class="scr-msg">${esc(t.app.phone_hello)}</div>
-          <div class="scr-card"><span class="ok">${icon('check')}</span><div><b>${esc(t.app.phone_card)}</b><small>${esc(t.app.phone_meta)}</small></div></div>
-          ${img('wave', [420], '', 'scr-mascot', 420, 'loading="lazy"')}
+        <div class="screen" data-screens>
+          <div class="scr on">
+            <div class="scr-top"><img src="/assets/img/icon-192.webp" alt="" width="36" height="36"><b>Kangaroo</b></div>
+            <p class="scr-h">${esc(t.app.s1_title)}</p>
+            <div class="scr-days">${t.app.s1_days.map((dd, i) => `<span class="${i === 2 ? 'on' : ''}"><small>${esc(dd)}</small><b>${12 + i}</b></span>`).join('')}</div>
+            <div class="scr-row"><span>${esc(t.app.s1_time)}</span><b>19:00 – 23:00</b></div>
+            <div class="scr-row"><span>${esc(t.app.s1_kids)}</span><b>2</b></div>
+            <div class="scr-btn">${esc(t.app.s1_cta)}</div>
+          </div>
+          <div class="scr">
+            <div class="scr-top"><img src="/assets/img/icon-192.webp" alt="" width="36" height="36"><b>Kangaroo</b></div>
+            <p class="scr-h">${esc(t.app.s2_title)}</p>
+            <div class="scr-profile"><img src="/assets/img/wave-420.webp" alt="" width="84" height="84" loading="lazy"><b>${esc(t.app.s2_name)}</b><small>★ 5.0 · ES / EN</small></div>
+            <div class="scr-tags">${t.app.s2_tags.map(x => `<span>${icon('check')}${esc(x)}</span>`).join('')}</div>
+          </div>
+          <div class="scr">
+            <div class="scr-top"><img src="/assets/img/icon-192.webp" alt="" width="36" height="36"><b>Kangaroo</b></div>
+            <div class="scr-msg">${esc(t.app.phone_hello)}</div>
+            <div class="scr-card"><span class="ok">${icon('check')}</span><div><b>${esc(t.app.phone_card)}</b><small>${esc(t.app.phone_meta)}</small></div></div>
+            ${img('calendar', [420], '', 'scr-mascot', 420, 'loading="lazy"')}
+          </div>
+          <div class="scr-dots"><i class="on"></i><i></i><i></i></div>
         </div>
       </div>
     </div>
@@ -208,7 +276,7 @@ ${l === 'es' ? `<script>/* Visitantes sin idioma español: sugerir inglés una v
 
 <section class="gift">
   <div class="wrap gift-in reveal">
-    ${img('hug_cut', [700, 1300], t.story.steps[2].alt, 'gift-img', 700, 'loading="lazy"').replace('height="700"', 'height="949"')}
+    ${img('hug_cut', [700, 1300], t.story.steps[2].alt, 'gift-img', 700, 'loading="lazy" data-zoom').replace('height="700"', 'height="949"')}
     <div>
       <p class="eyebrow">${esc(t.gift.eyebrow)}</p><h2>${esc(t.gift.title)}</h2><p class="lead">${esc(t.gift.text)}</p>
       <a class="btn" href="https://wa.me/${config.whatsapp}?text=${encodeURIComponent(t.gift.title + ' 🎁')}" target="_blank" rel="noopener">${esc(t.gift.cta)}</a>
@@ -233,8 +301,12 @@ ${l === 'es' ? `<script>/* Visitantes sin idioma español: sugerir inglés una v
 </section>
 
 <section class="final" id="contact">
+  ${nightStars(46)}
+  <div class="moon" aria-hidden="true"></div>
+  <span class="shooting" aria-hidden="true"></span>
+  ${balloon('bl4', '#FFD979')}${balloon('bl5', '#9DD8F4')}
   <div class="final-in">
-    ${img('wave', [420, 760], '', 'final-mascot reveal', 420, 'loading="lazy"')}
+    ${img('wave', [420, 760], '', 'final-mascot', 420, 'loading="lazy" data-zoom')}
     <h2 class="reveal">${esc(t.cta.title)}</h2>
     <p class="lead reveal">${esc(t.cta.text)}</p>
     <div class="ctas center reveal">
@@ -243,6 +315,8 @@ ${l === 'es' ? `<script>/* Visitantes sin idioma español: sugerir inglés una v
       <a class="btn btn-ghost light" href="mailto:${config.email}">${icon('mail')} ${esc(t.cta.email)}</a>
     </div>
   </div>
+  <div class="fireflies" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i style="left:${6 + i * 9.5}%;--fd:${(i * 0.7).toFixed(1)}s;--fx:${i % 2 ? 30 : -30}px"></i>`).join('')}</div>
+  ${grass('night')}
 </section>
 </main>
 

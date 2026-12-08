@@ -3,7 +3,14 @@
   "locale": "es_MX",
   "title": "Kangaroo, The Babysitting Crew · Niñeras certificadas en la Riviera Maya",
   "description": "Niñeras certificadas en primeros auxilios, bilingües y verificadas para tu casa, hotel, resort o evento en toda la Riviera Maya. Reserva por WhatsApp o desde nuestra app.",
-  "nav": { "how": "Cómo funciona", "safety": "Seguridad", "services": "Servicios", "app": "App", "faq": "Preguntas", "book": "Reservar" },
+  "nav": {
+    "how": "Cómo funciona",
+    "safety": "Seguridad",
+    "services": "Servicios",
+    "app": "App",
+    "faq": "Preguntas",
+    "book": "Reservar"
+  },
   "skip": "Saltar al contenido",
   "hero": {
     "kicker": "Riviera Maya · Desde Cancún hasta Tulum",
@@ -11,17 +18,50 @@
     "lead": "Niñeras certificadas, bilingües y verificadas que llegan a tu casa, hotel o evento. Tú disfrutas; nosotros cuidamos lo más importante.",
     "cta": "Reservar por WhatsApp",
     "cta2": "Descargar la app",
-    "chips": ["Primeros auxilios certificados", "Revisión de antecedentes", "Español e inglés"],
+    "chips": [
+      "Primeros auxilios certificados",
+      "Revisión de antecedentes",
+      "Español e inglés"
+    ],
     "scroll": "Desliza"
   },
-  "occasions": ["Cena romántica", "Boda", "Spa", "Junta importante", "Cine", "Salida con amigos", "Fiesta infantil", "Compras", "Tour", "Noche de cita"],
+  "occasions": [
+    "Cena romántica",
+    "Boda",
+    "Spa",
+    "Junta importante",
+    "Cine",
+    "Salida con amigos",
+    "Fiesta infantil",
+    "Compras",
+    "Tour",
+    "Noche de cita"
+  ],
   "story": {
     "eyebrow": "Cómo funciona",
     "title": "Tres pasos hacia una noche sin preocupaciones",
     "steps": [
-      { "n": "01", "title": "Reserva en minutos", "text": "Escríbenos por WhatsApp o reserva desde la app. Dinos fecha, horario, lugar y edades de tus hijos. Mínimo 3 horas; tú eliges cuántas noches.", "img": "calendar", "alt": "Mamá canguro señalando un calendario" },
-      { "n": "02", "title": "Te asignamos a la niñera ideal", "text": "Seleccionamos a una niñera certificada, verificada y con referencias, según la edad y necesidades de tus hijos. Puedes pedir a la misma niñera de siempre.", "img": "clipboard", "alt": "Mamá canguro con una tabla de verificación" },
-      { "n": "03", "title": "Llega puntual y lista para cuidar", "text": "Llega uniformada y puntual a tu casa, hotel o evento. El traslado ya está incluido. Juegos, manualidades, tareas, un snack sano y a dormir.", "img": "listen", "alt": "Mamá canguro abrazando a su bebé" }
+      {
+        "n": "01",
+        "title": "Reserva en minutos",
+        "text": "Escríbenos por WhatsApp o reserva desde la app. Dinos fecha, horario, lugar y edades de tus hijos. Mínimo 3 horas; tú eliges cuántas noches.",
+        "img": "calendar",
+        "alt": "Mamá canguro señalando un calendario"
+      },
+      {
+        "n": "02",
+        "title": "Te asignamos a la niñera ideal",
+        "text": "Seleccionamos a una niñera certificada, verificada y con referencias, según la edad y necesidades de tus hijos. Puedes pedir a la misma niñera de siempre.",
+        "img": "clipboard",
+        "alt": "Mamá canguro con una tabla de verificación"
+      },
+      {
+        "n": "03",
+        "title": "Llega puntual y lista para cuidar",
+        "text": "Llega uniformada y puntual a tu casa, hotel o evento. El traslado ya está incluido. Juegos, manualidades, tareas, un snack sano y a dormir.",
+        "img": "listen",
+        "alt": "Mamá canguro abrazando a su bebé"
+      }
     ]
   },
   "safety": {
@@ -29,46 +69,131 @@
     "title": "La calma se construye con reglas claras",
     "lead": "Cada niñera Kangaroo cumple con un estándar que no negociamos.",
     "stats": [
-      { "value": "100", "suffix": "%", "label": "certificadas en primeros auxilios infantiles y RCP" },
-      { "value": "2", "suffix": "", "label": "niños máximo por niñera" },
-      { "value": "1", "suffix": ":1", "label": "atención exclusiva para menores de 2 años" },
-      { "value": "15", "suffix": " h", "label": "de atención diaria, de 8:00 a 23:00, todos los días" }
+      {
+        "value": "100",
+        "suffix": "%",
+        "label": "certificadas en primeros auxilios infantiles y RCP"
+      },
+      {
+        "value": "2",
+        "suffix": "",
+        "label": "niños máximo por niñera"
+      },
+      {
+        "value": "1",
+        "suffix": ":1",
+        "label": "atención exclusiva para menores de 2 años"
+      },
+      {
+        "value": "15",
+        "suffix": " h",
+        "label": "de atención diaria, de 8:00 a 23:00, todos los días"
+      }
     ],
-    "checks": ["Revisión completa de salud y antecedentes", "Referencias profesionales en cuidado infantil", "Español e inglés; algunas hablan italiano, portugués, alemán o francés", "Pagos seguros con procesadores certificados PCI; nunca pedimos tu tarjeta por WhatsApp", "Protocolo de emergencias y supervisión reforzada en albercas y playa"]
+    "checks": [
+      "Revisión completa de salud y antecedentes",
+      "Referencias profesionales en cuidado infantil",
+      "Español e inglés; algunas hablan italiano, portugués, alemán o francés",
+      "Pagos seguros con procesadores certificados PCI; nunca pedimos tu tarjeta por WhatsApp",
+      "Protocolo de emergencias y supervisión reforzada en albercas y playa"
+    ]
   },
   "services": {
     "eyebrow": "Servicios",
     "title": "Más que niñeras: amigas, compañeras y ejemplo",
     "items": [
-      { "icon": "home", "title": "Casa y renta vacacional", "text": "Cuidamos a tus hijos en tu propia casa o villa: tareas, snack saludable, juegos, arte y manualidades." },
-      { "icon": "hotel", "title": "Hotel y resort", "text": "Vamos a tu habitación o usamos las amenidades infantiles del resort mientras tú vas al spa, a cenar o de tour." },
-      { "icon": "party", "title": "Eventos y bodas", "text": "Cubrimos bodas, fiestas y fines de semana. Organizamos a los pequeños para que tu evento fluya." },
-      { "icon": "heart", "title": "Especialistas", "text": "Cuidado de recién nacidos para que descanses, y especialistas en autismo, discapacidad y dificultades de aprendizaje." }
+      {
+        "icon": "home",
+        "title": "Casa y renta vacacional",
+        "text": "Cuidamos a tus hijos en tu propia casa o villa: tareas, snack saludable, juegos, arte y manualidades."
+      },
+      {
+        "icon": "hotel",
+        "title": "Hotel y resort",
+        "text": "Vamos a tu habitación o usamos las amenidades infantiles del resort mientras tú vas al spa, a cenar o de tour."
+      },
+      {
+        "icon": "party",
+        "title": "Eventos y bodas",
+        "text": "Cubrimos bodas, fiestas y fines de semana. Organizamos a los pequeños para que tu evento fluya."
+      },
+      {
+        "icon": "heart",
+        "title": "Especialistas",
+        "text": "Cuidado de recién nacidos para que descanses, y especialistas en autismo, discapacidad y dificultades de aprendizaje."
+      }
     ]
   },
   "where": {
     "eyebrow": "Dónde estamos",
     "title": "Kids care, anywhere.",
     "text": "Llegamos a toda la Riviera Maya. El traslado de la niñera ya está incluido en la tarifa.",
-    "places": ["Cancún", "Puerto Morelos", "Playa del Carmen", "Puerto Aventuras", "Akumal", "Tulum", "Cozumel"]
+    "places": [
+      "Cancún",
+      "Puerto Morelos",
+      "Playa del Carmen",
+      "Puerto Aventuras",
+      "Akumal",
+      "Tulum",
+      "Cozumel"
+    ]
   },
   "app": {
     "eyebrow": "Nuestra app",
     "title": "Toda la tranquilidad, en tu bolsillo",
     "lead": "Reserva, paga de forma segura y mantente en contacto con tu niñera desde un solo lugar.",
-    "features": ["Reserva en segundos y ve el precio antes de confirmar", "Pago seguro, sin efectivo", "Mensajes con tu niñera dentro de la app", "Comparte alergias e indicaciones una sola vez"],
-    "soon": "Muy pronto en", "ios_top": "Descárgala en", "ios": "App Store",
-    "android_top": "Disponible en", "android": "Google Play",
+    "features": [
+      "Reserva en segundos y ve el precio antes de confirmar",
+      "Pago seguro, sin efectivo",
+      "Mensajes con tu niñera dentro de la app",
+      "Comparte alergias e indicaciones una sola vez"
+    ],
+    "soon": "Muy pronto en",
+    "ios_top": "Descárgala en",
+    "ios": "App Store",
+    "android_top": "Disponible en",
+    "android": "Google Play",
     "phone_hello": "¡Hola! Tu niñera llega a las 19:00",
     "phone_card": "Reserva confirmada",
-    "phone_meta": "Hotel · 4 horas · 2 niños"
+    "phone_meta": "Hotel · 4 horas · 2 niños",
+    "badge": "App · Muy pronto",
+    "soon_short": "Muy pronto",
+    "notify_title": "Sé de los primeros en usarla",
+    "notify_text": "La app está en revisión en App Store y Google Play. Te avisamos por WhatsApp el día que salga.",
+    "notify_cta": "Avísame",
+    "notify_wa": "🦘 ¡Hola! Quiero que me avisen cuando salga la app de Kangaroo.",
+    "s1_title": "¿Cuándo nos necesitas?",
+    "s1_days": [
+      "Lun",
+      "Mar",
+      "Mié",
+      "Jue"
+    ],
+    "s1_time": "Horario",
+    "s1_kids": "Niños",
+    "s1_cta": "Reservar niñera",
+    "s2_title": "Tu niñera asignada",
+    "s2_name": "Niñera Kangaroo",
+    "s2_tags": [
+      "Primeros auxilios",
+      "Antecedentes verificados",
+      "Bilingüe"
+    ]
   },
   "reviews": {
     "eyebrow": "Familias felices",
     "title": "Niños felices, papás felices",
     "items": [
-      { "quote": "Maura es increíble. Fue amable y atenta durante nuestro viaje a Playa del Carmen. ¡La recomiendo a cualquier familia!", "name": "Manuela Zamora", "place": "Nueva York, EE. UU." },
-      { "quote": "¡No creo que los niños pudieran estar en mejores manos!", "name": "Katie Diez Young", "place": "Madrid, España" }
+      {
+        "quote": "Maura es increíble. Fue amable y atenta durante nuestro viaje a Playa del Carmen. ¡La recomiendo a cualquier familia!",
+        "name": "Manuela Zamora",
+        "place": "Nueva York, EE. UU."
+      },
+      {
+        "quote": "¡No creo que los niños pudieran estar en mejores manos!",
+        "name": "Katie Diez Young",
+        "place": "Madrid, España"
+      }
     ]
   },
   "gift": {
@@ -81,18 +206,54 @@
     "eyebrow": "Preguntas frecuentes",
     "title": "Todo lo que quieres saber",
     "items": [
-      { "q": "¿Qué edades cuidan?", "a": "Niños de todas las edades, incluidos bebés. Tenemos especialistas en recién nacidos." },
-      { "q": "¿Cómo pago?", "a": "En efectivo, con tarjeta o por transferencia bancaria. En la app pagas de forma segura con procesadores certificados." },
-      { "q": "¿Hay un mínimo de horas o noches?", "a": "No hay mínimo de noches: puedes reservarnos una sola vez. El servicio mínimo es de 3 horas más traslado." },
-      { "q": "¿Puedo reservar de último minuto?", "a": "Sí. Nuestro horario es de 8:00 a 23:00; para reservas urgentes verificamos disponibilidad y tiempo de llegada. En temporada alta te recomendamos reservar con anticipación." },
-      { "q": "¿Qué idiomas hablan las niñeras?", "a": "Español e inglés (mínimo nivel conversacional). Algunas también hablan italiano, portugués, alemán o francés." },
-      { "q": "¿Qué certificaciones tienen?", "a": "Todas están certificadas en primeros auxilios infantiles y han pasado revisión de salud y antecedentes." },
-      { "q": "¿Tengo que recoger o llevar a la niñera?", "a": "No. Nuestras tarifas incluyen el traslado de ida y vuelta." },
-      { "q": "¿La niñera cocina?", "a": "Su prioridad es el bienestar de tus hijos; puede preparar un snack sano o una comida sencilla." },
-      { "q": "¿Puede venir un amigo de mi hijo?", "a": "¡Claro! Solo recuerda que cada niñera cuida máximo 2 niños, según su edad, y necesitamos los datos de contacto de sus papás." },
-      { "q": "¿Puedo pedir a la misma niñera?", "a": "Sí, siempre intentamos asignarte a la misma, aunque no podemos garantizar su disponibilidad." },
-      { "q": "¿Cuál es la política de cancelación?", "a": "Las cancelaciones con menos de 3 horas de anticipación tienen cargo, según la ubicación. Algunos hoteles requieren 12 horas de aviso." },
-      { "q": "¿Debo dar propina?", "a": "Es opcional. En México la propina es una forma de mostrar agradecimiento." }
+      {
+        "q": "¿Qué edades cuidan?",
+        "a": "Niños de todas las edades, incluidos bebés. Tenemos especialistas en recién nacidos."
+      },
+      {
+        "q": "¿Cómo pago?",
+        "a": "En efectivo, con tarjeta o por transferencia bancaria. En la app pagas de forma segura con procesadores certificados."
+      },
+      {
+        "q": "¿Hay un mínimo de horas o noches?",
+        "a": "No hay mínimo de noches: puedes reservarnos una sola vez. El servicio mínimo es de 3 horas más traslado."
+      },
+      {
+        "q": "¿Puedo reservar de último minuto?",
+        "a": "Sí. Nuestro horario es de 8:00 a 23:00; para reservas urgentes verificamos disponibilidad y tiempo de llegada. En temporada alta te recomendamos reservar con anticipación."
+      },
+      {
+        "q": "¿Qué idiomas hablan las niñeras?",
+        "a": "Español e inglés (mínimo nivel conversacional). Algunas también hablan italiano, portugués, alemán o francés."
+      },
+      {
+        "q": "¿Qué certificaciones tienen?",
+        "a": "Todas están certificadas en primeros auxilios infantiles y han pasado revisión de salud y antecedentes."
+      },
+      {
+        "q": "¿Tengo que recoger o llevar a la niñera?",
+        "a": "No. Nuestras tarifas incluyen el traslado de ida y vuelta."
+      },
+      {
+        "q": "¿La niñera cocina?",
+        "a": "Su prioridad es el bienestar de tus hijos; puede preparar un snack sano o una comida sencilla."
+      },
+      {
+        "q": "¿Puede venir un amigo de mi hijo?",
+        "a": "¡Claro! Solo recuerda que cada niñera cuida máximo 2 niños, según su edad, y necesitamos los datos de contacto de sus papás."
+      },
+      {
+        "q": "¿Puedo pedir a la misma niñera?",
+        "a": "Sí, siempre intentamos asignarte a la misma, aunque no podemos garantizar su disponibilidad."
+      },
+      {
+        "q": "¿Cuál es la política de cancelación?",
+        "a": "Las cancelaciones con menos de 3 horas de anticipación tienen cargo, según la ubicación. Algunos hoteles requieren 12 horas de aviso."
+      },
+      {
+        "q": "¿Debo dar propina?",
+        "a": "Es opcional. En México la propina es una forma de mostrar agradecimiento."
+      }
     ]
   },
   "about": {
@@ -115,6 +276,9 @@
     "terms": "Términos y privacidad",
     "rights": "Todos los derechos reservados."
   },
-  "mobilebar": { "book": "Reservar", "app": "App" },
+  "mobilebar": {
+    "book": "Reservar",
+    "app": "App"
+  },
   "wa_text": "😊 Hola, me gustaría información sobre sus servicios de niñera."
 }

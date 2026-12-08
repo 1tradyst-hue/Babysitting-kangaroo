@@ -33,11 +33,61 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  // Mascota: salta al tocarla
+  // Mascota: salta y suelta corazones al tocarla
   const mascot = $('.mascot');
-  if (mascot && !reduce) mascot.addEventListener('click', () => {
+  const HEART = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-4.9-8-10.6A4.6 4.6 0 0 1 12 7.6a4.6 4.6 0 0 1 8 2.8C20 16.1 12 21 12 21z"/></svg>';
+  const burst = (x, y, n = 9) => {
+    const colors = ['#E46B7F', '#FFD979', '#9DD8F4', '#F7A8B8'];
+    for (let i = 0; i < n; i++) {
+      const b = d.createElement('span'), a = (Math.PI * 2 * i) / n + Math.random() * .5, r = 60 + Math.random() * 70;
+      b.className = 'burst'; b.innerHTML = HEART;
+      b.style.cssText = `left:${x}px;top:${y}px;color:${colors[i % 4]};--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r - 40}px;--rot:${(Math.random() - .5) * 90}deg`;
+      body.appendChild(b); b.addEventListener('animationend', () => b.parentNode && b.parentNode.removeChild(b));
+    }
+  };
+  if (mascot && !reduce) mascot.addEventListener('click', e => {
     mascot.classList.remove('hop'); void mascot.offsetWidth; mascot.classList.add('hop');
+    burst(e.clientX, e.clientY);
   });
+  // Corazones al tocar WhatsApp (feedback táctil)
+  if (!reduce) $$('.btn-wa, .mbar-wa').forEach(b => b.addEventListener('click', e => burst(e.clientX, e.clientY, 7)));
+
+  // Zoom y parallax ligados al scroll
+  const zooms = $$('[data-zoom]'), heroArt = $('.hero-art'), heroCopy = $('.hero-copy'), hero = $('.hero');
+  const onZoom = () => {
+    const vh = innerHeight;
+    zooms.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * .75)));
+      el.style.setProperty('--z', (0.78 + 0.22 * p).toFixed(3));
+      el.style.setProperty('--zy', `${((1 - p) * 40).toFixed(1)}px`);
+    });
+    if (hero && heroArt) {
+      const y = Math.min(scrollY, vh);
+      heroArt.style.setProperty('--hs', (1 + y / vh * .18).toFixed(3));
+      heroArt.style.setProperty('--hy2', `${(y * .12).toFixed(1)}px`);
+      heroCopy.style.setProperty('--hc', `${(y * .28).toFixed(1)}px`);
+      heroCopy.style.setProperty('--ho', (1 - y / vh * 1.1).toFixed(3));
+    }
+  };
+  if (!reduce) { addEventListener('scroll', () => requestAnimationFrame(onZoom), { passive: true }); onZoom(); }
+
+  // Pantallas de la app: rotan solas cuando están a la vista; tocar = siguiente
+  const screens = $('[data-screens]');
+  if (screens) {
+    const scr = $$('.scr', screens), dots = $$('.scr-dots i', screens); let k = 0, timer;
+    const show = i => { k = i % scr.length; scr.forEach((s, j) => s.classList.toggle('on', j === k)); dots.forEach((s, j) => s.classList.toggle('on', j === k)); };
+    new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting && !reduce) timer = setInterval(() => show(k + 1), 3200);
+    }).observe(screens);
+    screens.addEventListener('click', () => show(k + 1));
+  }
+
+  // Pausar animaciones decorativas fuera de pantalla (ahorra batería en mobile)
+  const po = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
+  $$('.hero, .where, .app, .final').forEach(s => po.observe(s));
 
   // Narrativa sticky (desktop): cambiar pose según el paso activo
   const stage = $('.story-stage');
