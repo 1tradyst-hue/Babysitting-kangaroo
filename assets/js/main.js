@@ -67,7 +67,7 @@
       const y = Math.min(scrollY, vh);
       heroArt.style.setProperty('--hs', (1 + y / vh * .18).toFixed(3));
       heroArt.style.setProperty('--hy2', `${(y * .12).toFixed(1)}px`);
-      heroCopy.style.setProperty('--hc', `${(y * .28).toFixed(1)}px`);
+      heroCopy.style.setProperty('--hc', `${(y * .12).toFixed(1)}px`);
       heroCopy.style.setProperty('--ho', (1 - y / vh * 1.1).toFixed(3));
     }
   };

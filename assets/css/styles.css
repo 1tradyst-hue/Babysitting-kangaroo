@@ -477,3 +477,15 @@ details[open] .pm::after{transform:rotate(0)}
 @keyframes firefly{0%{transform:translate(0,0);opacity:0}20%{opacity:1}50%{transform:translate(var(--fx),-110px);opacity:.3}70%{opacity:1}100%{transform:translate(calc(var(--fx) * -.5),-170px);opacity:0}}
 .off .fireflies i{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.fireflies{display:none}}
+
+/* Pasto más arriba: termina antes de la cinta, con suelo verde debajo */
+.hero .grass{bottom:clamp(34px,4vw,56px)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(clamp(34px,4vw,56px) + 2px);background:linear-gradient(180deg,#B8E58F,#9ED67E);z-index:3}
+@media (min-width:900px){.hero::after{z-index:5}}
+.marquee{z-index:7}
+/* Capas: texto > pasto > canguro */
+.hero-in{z-index:auto}
+.hero-copy{position:relative;z-index:6}
+.hero-art{z-index:2}
+.hero .grass{z-index:5}
+.hero::after{z-index:5}
